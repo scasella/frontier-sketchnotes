@@ -364,6 +364,16 @@ a.seam{color:inherit;text-decoration-line:underline;text-decoration-style:dotted
 @media (hover: none) and (pointer: coarse) and (min-width: 880px) and (max-width: 1099px) and (max-height: 720px){
   .prop{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
 }
+
+/* the way back to the index of all lessons: a row at the top of the pages list, and a line after the last page */
+.pages-pop a.hub{margin-bottom:6px;border-bottom:1px solid var(--ui-border);border-radius:12px 12px 4px 4px}
+.pages-pop a.hub svg{grid-row:span 2;align-self:center;justify-self:center;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hubfoot{position:relative;z-index:1;margin:44px 0 0;padding:30px 0 6px;text-align:center;font:600 1.02rem/1.35 var(--f-marker)}
+.hubfoot::before{content:"";position:absolute;left:-12px;right:-12px;top:0;border-top:2px dashed var(--dot)}
+.hubfoot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--m-magenta);text-decoration-thickness:2px;text-underline-offset:5px}
+.hubfoot a:focus-visible,.pages-pop a.hub:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px;border-radius:8px}
+/* on a foldable phone opened flat the centre of the page is the fold: keep the line in the left half */
+@media (hover: none) and (pointer: coarse) and (min-width: 880px) and (max-width: 1099px) and (max-height: 720px){ .hubfoot{text-align:left} }
 </style>
 
 <div class="bezel" aria-hidden="true"><i></i><i></i></div>
@@ -373,7 +383,7 @@ a.seam{color:inherit;text-decoration-line:underline;text-decoration-style:dotted
     <span class="ask-q"><span id="askText">What changed, what’s cracked, and what to try next?</span><span class="caret" aria-hidden="true"></span></span>
     <span class="ask-n"><span id="askN">1 / 15</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></span>
   </button>
-  <nav class="pop pages-pop" id="pagesPop" hidden aria-label="Pages"><ol><li><a href="#cover" data-i="0" style="--pc:var(--lemon)"><b>1</b><span>Interpretability at the frontier</span><small>What changed, what’s cracked, and what to try next?</small></a></li><li><a href="#lenses" data-i="1" style="--pc:var(--sky)"><b>2</b><span>Pillar 1: a lens that follows cause</span><small>How do you read what actually drives an answer?</small></a></li><li><a href="#behaviour" data-i="2" style="--pc:var(--lilac)"><b>3</b><span>Watching behaviour from the inside</span><small>Can a model’s inner state reveal how it will behave?</small></a></li><li><a href="#circuits" data-i="3" style="--pc:var(--lilac)"><b>4</b><span>Pillar 2: circuits by replacement</span><small>Can we trace a whole computation, step by step?</small></a></li><li><a href="#neurons" data-i="4" style="--pc:var(--lemon)"><b>5</b><span>Pillar 3: neurons are back</span><small>Are individual neurons readable after all?</small></a></li><li><a href="#weights" data-i="5" style="--pc:var(--peach)"><b>6</b><span>Pillar 4: weights you can read and write</span><small>Can we read and edit the weights directly?</small></a></li><li><a href="#curves" data-i="6" style="--pc:var(--sage)"><b>7</b><span>Pillar 5: ideas live on curved shapes</span><small>What shape is a concept inside a model?</small></a></li><li><a href="#seams" data-i="7" style="--pc:var(--rose)"><b>8</b><span>Seven cracks</span><small>Where do the new findings contradict each other?</small></a></li><li><a href="#theme-1" data-i="8" style="--pc:var(--sky)"><b>9</b><span>Theme I: seeing what averages hide</span><small>What hides in the 93% the lens can’t read?</small></a></li><li><a href="#theme-2" data-i="9" style="--pc:var(--lemon)"><b>10</b><span>Theme II: storing and removing knowledge</span><small>How is a fact stored, and how do you truly remove it?</small></a></li><li><a href="#theme-3" data-i="10" style="--pc:var(--lilac)"><b>11</b><span>Theme III: graphs that bend</span><small>What happens to a circuit when attention flips?</small></a></li><li><a href="#theme-4" data-i="11" style="--pc:var(--peach)"><b>12</b><span>Theme IV: taming symmetry</span><small>How do you read and edit weights that can be scrambled?</small></a></li><li><a href="#theme-5" data-i="12" style="--pc:var(--sage)"><b>13</b><span>Theme V: the model as a flow</span><small>Can the flow inside a model reveal a hallucination?</small></a></li><li><a href="#theme-6" data-i="13" style="--pc:var(--lime)"><b>14</b><span>Theme VI: ground truth and a sparring partner</span><small>How would we know an explanation is right?</small></a></li><li><a href="#next" data-i="14" style="--pc:var(--lemon)"><b>15</b><span>What to run first, and the fine print</span><small>What should be tried first, and what are the caveats?</small></a></li></ol></nav>
+  <nav class="pop pages-pop" id="pagesPop" hidden aria-label="Pages"><a class="hub" href="https://scasella.github.io/sketchnotes/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>All lessons</span><small>The sketchnotes index</small></a><ol><li><a href="#cover" data-i="0" style="--pc:var(--lemon)"><b>1</b><span>Interpretability at the frontier</span><small>What changed, what’s cracked, and what to try next?</small></a></li><li><a href="#lenses" data-i="1" style="--pc:var(--sky)"><b>2</b><span>Pillar 1: a lens that follows cause</span><small>How do you read what actually drives an answer?</small></a></li><li><a href="#behaviour" data-i="2" style="--pc:var(--lilac)"><b>3</b><span>Watching behaviour from the inside</span><small>Can a model’s inner state reveal how it will behave?</small></a></li><li><a href="#circuits" data-i="3" style="--pc:var(--lilac)"><b>4</b><span>Pillar 2: circuits by replacement</span><small>Can we trace a whole computation, step by step?</small></a></li><li><a href="#neurons" data-i="4" style="--pc:var(--lemon)"><b>5</b><span>Pillar 3: neurons are back</span><small>Are individual neurons readable after all?</small></a></li><li><a href="#weights" data-i="5" style="--pc:var(--peach)"><b>6</b><span>Pillar 4: weights you can read and write</span><small>Can we read and edit the weights directly?</small></a></li><li><a href="#curves" data-i="6" style="--pc:var(--sage)"><b>7</b><span>Pillar 5: ideas live on curved shapes</span><small>What shape is a concept inside a model?</small></a></li><li><a href="#seams" data-i="7" style="--pc:var(--rose)"><b>8</b><span>Seven cracks</span><small>Where do the new findings contradict each other?</small></a></li><li><a href="#theme-1" data-i="8" style="--pc:var(--sky)"><b>9</b><span>Theme I: seeing what averages hide</span><small>What hides in the 93% the lens can’t read?</small></a></li><li><a href="#theme-2" data-i="9" style="--pc:var(--lemon)"><b>10</b><span>Theme II: storing and removing knowledge</span><small>How is a fact stored, and how do you truly remove it?</small></a></li><li><a href="#theme-3" data-i="10" style="--pc:var(--lilac)"><b>11</b><span>Theme III: graphs that bend</span><small>What happens to a circuit when attention flips?</small></a></li><li><a href="#theme-4" data-i="11" style="--pc:var(--peach)"><b>12</b><span>Theme IV: taming symmetry</span><small>How do you read and edit weights that can be scrambled?</small></a></li><li><a href="#theme-5" data-i="12" style="--pc:var(--sage)"><b>13</b><span>Theme V: the model as a flow</span><small>Can the flow inside a model reveal a hallucination?</small></a></li><li><a href="#theme-6" data-i="13" style="--pc:var(--lime)"><b>14</b><span>Theme VI: ground truth and a sparring partner</span><small>How would we know an explanation is right?</small></a></li><li><a href="#next" data-i="14" style="--pc:var(--lemon)"><b>15</b><span>What to run first, and the fine print</span><small>What should be tried first, and what are the caveats?</small></a></li></ol></nav>
 </div>
 <div class="dock dock-left" role="toolbar" aria-label="Pen colour and size"><div class="pill"><button type="button" class="sw" data-color="var(--ink)" aria-pressed="true" aria-label="Black ink"><i style="--c:var(--ink)"></i></button><button type="button" class="sw" data-color="var(--m-magenta)" aria-pressed="false" aria-label="Magenta"><i style="--c:var(--m-magenta)"></i></button><button type="button" class="sw" data-color="var(--m-orange)" aria-pressed="false" aria-label="Orange"><i style="--c:var(--m-orange)"></i></button><button type="button" class="sw more" data-cycle="1" aria-pressed="false" aria-label="More colours (tap again for the next one)"><i style="--c:var(--m-blue)"></i></button><hr><button type="button" class="sz" data-size="0" aria-pressed="false" aria-label="Fine tip"><i style="--d:7px"></i></button><button type="button" class="sz" data-size="1" aria-pressed="true" aria-label="Medium tip"><i style="--d:13px"></i></button><button type="button" class="sz" data-size="2" aria-pressed="false" aria-label="Broad tip"><i style="--d:19px"></i></button></div></div>
 <div class="dock dock-right">
@@ -1075,6 +1085,7 @@ a.seam{color:inherit;text-decoration-line:underline;text-decoration-style:dotted
     <p class="sm">Sketchnotes by Claude, from the review’s text. Charts marked as such are drawn to scale from its numbers; anything marked “sketch” is schematic.</p>
   </div></div>
 </div></section>
+<p class="hubfoot"><a href="https://scasella.github.io/sketchnotes/">See all three sketchnotes lessons →</a></p>
 <svg class="inklayer" id="inkOver" aria-hidden="true"></svg>
 </main>
 <script>
@@ -1082,7 +1093,7 @@ a.seam{color:inherit;text-decoration-line:underline;text-decoration-style:dotted
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pages = $$('.page');
-  const questions = $$('#pagesPop a small').map((e) => e.textContent);
+  const questions = $$('#pagesPop ol a small').map((e) => e.textContent);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const paper = $('#paper'), over = $('#inkOver'), under = $('#inkUnder');
   const pagesPop = $('#pagesPop'), morePop = $('#morePop'), askBtn = $('#askBtn'), btnMore = $('#btnMore');
@@ -1103,7 +1114,7 @@ a.seam{color:inherit;text-decoration-line:underline;text-decoration-style:dotted
     clearInterval(typing);
     $('#askN').textContent = (i + 1) + ' / ' + pages.length;
     askBtn.setAttribute('aria-label', 'Pages. Current page question: ' + text);
-    $$('#pagesPop a').forEach((a, j) => a.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    $$('#pagesPop ol a').forEach((a, j) => a.setAttribute('aria-current', j === i ? 'true' : 'false'));
     askQ.classList.remove('typing');   // the caret shows only while the question is being typed
     if (reduce || instant) { el.textContent = text; return; }
     let n = 0;
@@ -1175,7 +1186,7 @@ a.seam{color:inherit;text-decoration-line:underline;text-decoration-style:dotted
   btnMore.addEventListener('click', () => toggleMore());
   pagesPop.addEventListener('click', (e) => {
     const a = e.target.closest('a');
-    if (!a) return;
+    if (!a || a.dataset.i === undefined) return;   // the "All lessons" row is an ordinary link
     e.preventDefault();
     togglePages(false);
     go(+a.dataset.i);
